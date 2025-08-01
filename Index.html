@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    body {background-color: #f5f5f5}
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;GML Editor &amp; Validator — The Covenant Trust&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f7f7f7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #222;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { font-size: 1.8rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea, input {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: monospace;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.valid { color: green; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.invalid { color: red; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#editor { display: flex; gap: 2rem; flex-wrap: wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#editor &gt; div { flex: 1; min-width: 300px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.6rem 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>details { margin-top: 1rem; background: #fff; padding: 1rem; border: 1px solid #ccc; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>summary { font-weight: bold; font-size: 1rem; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;GML Editor &amp; Validator — The Covenant Trust&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;Create or edit &lt;strong&gt;Goal Modeling Language (GML)&lt;/strong&gt; models. Validate and export them for use.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;input type="file" id="fileInput" accept=".yaml,.yml" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="exportAsJSON()"&gt;⬇ Export as JSON&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="status" id="statusMessage"&gt;Awaiting input...&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="editor"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;GML Editor (YAML)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;textarea id="yamlInput" rows="30" placeholder="Paste or edit GML YAML here..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;Form View (Editable)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details open&gt;&lt;summary&gt;Goal&lt;/summary&gt;&lt;textarea id="goalField"&gt;&lt;/textarea&gt;&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;&lt;summary&gt;Process&lt;/summary&gt;&lt;textarea id="processField"&gt;&lt;/textarea&gt;&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;&lt;summary&gt;Inputs&lt;/summary&gt;&lt;textarea id="inputsField" placeholder="List format"&gt;&lt;/textarea&gt;&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;&lt;summary&gt;Outputs&lt;/summary&gt;&lt;textarea id="outputsField" placeholder="List format"&gt;&lt;/textarea&gt;&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;&lt;summary&gt;Exceptions&lt;/summary&gt;&lt;textarea id="exceptionsField" placeholder="List format"&gt;&lt;/textarea&gt;&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;&lt;summary&gt;Linked Models&lt;/summary&gt;&lt;textarea id="linkedField" placeholder="List format"&gt;&lt;/textarea&gt;&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/ajv@8/dist/ajv.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const schemaURL = "https://raw.githubusercontent.com/CovenantTrust/gml-schema/main/schema/gml-schema-v1.0.0.json";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let validator;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const input = document.getElementById('yamlInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const status = document.getElementById('statusMessage');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fileInput = document.getElementById('fileInput');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Sync fields</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const goalField = document.getElementById('goalField');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const processField = document.getElementById('processField');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const inputsField = document.getElementById('inputsField');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const outputsField = document.getElementById('outputsField');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const exceptionsField = document.getElementById('exceptionsField');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const linkedField = document.getElementById('linkedField');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>fetch(schemaURL)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.then(res =&gt; res.json())</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.then(schema =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ajv = new Ajv({ allErrors: true });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>validator = ajv.compile(schema);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function validate(parsed) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!validator) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const valid = validator(parsed);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (valid) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status.textContent = "✅ GML is valid!";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status.className = "status valid";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status.textContent = "❌ Invalid GML: " + validator.errors.map(err =&gt; err.message).join(", ");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status.className = "status invalid";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>input.addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parsed = jsyaml.load(input.value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>validate(parsed);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>populateForm(parsed);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status.textContent = "❌ YAML error: " + e.message;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status.className = "status invalid";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>fileInput.addEventListener('change', event =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const file = event.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!file) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.onload = e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.value = e.target.result;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.dispatchEvent(new Event('input'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.readAsText(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function populateForm(model) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>goalField.value = model.goal || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>processField.value = model.process || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>inputsField.value = (model.inputs || []).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>outputsField.value = (model.outputs || []).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>exceptionsField.value = (model.exceptions || []).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>linkedField.value = (model.linked_models || []).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>[goalField, processField, inputsField, outputsField, exceptionsField, linkedField].forEach(field =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>field.addEventListener('input', updateYAMLFromForm);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateYAMLFromForm() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const obj = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>goal: goalField.value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>process: processField.value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>inputs: inputsField.value.split('\n').filter(l =&gt; l.trim()),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>outputs: outputsField.value.split('\n').filter(l =&gt; l.trim()),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>exceptions: exceptionsField.value.split('\n').filter(l =&gt; l.trim()),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>linked_models: linkedField.value.split('\n').filter(l =&gt; l.trim())</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const yaml = jsyaml.dump(obj, { lineWidth: 120 });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input.value = yaml;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>validate(obj);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportAsJSON() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parsed = jsyaml.load(input.value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: "application/json" });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.download = "gml-model.json";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("Cannot export: invalid YAML");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
