@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GML Validator — The Covenant Trust</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 2rem;
+      background: #f7f7f7;
+      color: #222;
+    }
+    h1 {
+      font-size: 1.8rem;
+    }
+    textarea {
+      width: 100%;
+      height: 300px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+    .status {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .valid {
+      color: green;
+    }
+    .invalid {
+      color: red;
+    }
+    #fileInput {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>GML Validator — The Covenant Trust</h1>
+  <p>This tool lets you write or upload <strong>Goal Modeling Language (GML)</strong> logic and check its structure against the <code>v1.0.0</code> canonical schema.</p>
+
+  <input type="file" id="fileInput" accept=".yaml,.yml" />
+  <textarea id="yamlInput" placeholder="Paste your GML YAML here..."></textarea>
+  <div class="status" id="statusMessage">Awaiting input...</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ajv@8/dist/ajv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+  <script>
+    const schemaURL = "https://raw.githubusercontent.com/CovenantTrust/gml-schema/main/schema/gml-schema-v1.0.0.json";
+    let validator;
+
+    fetch(schemaURL)
+      .then(res => res.json())
+      .then(schema => {
+        const ajv = new Ajv({ allErrors: true });
+        validator = ajv.compile(schema);
+      });
+
+    const input = document.getElementById('yamlInput');
+    const status = document.getElementById('statusMessage');
+    const fileInput = document.getElementById('fileInput');
+
+    input.addEventListener('input', validateInput);
+    fileInput.addEventListener('change', handleFileUpload);
+
+    function validateInput() {
+      try {
+        const parsed = jsyaml.load(input.value);
+        const valid = validator(parsed);
+        if (valid) {
+          status.textContent = "✅ GML is valid!";
+          status.className = "status valid";
+        } else {
+          status.textContent = "❌ Invalid GML: " + validator.errors.map(err => err.message).join(", ");
+          status.className = "status invalid";
+        }
+      } catch (e) {
+        status.textContent = "❌ YAML error: " + e.message;
+        status.className = "status invalid";
+      }
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        input.value = e.target.result;
+        validateInput();
+      };
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>
